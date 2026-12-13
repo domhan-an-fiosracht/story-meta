@@ -40,7 +40,7 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
 - **Stories live in `story/NN-<story-slug>/`.** The number prefix sets reading order, so renumbering is a rename. A universe with one story still gets a folder (`story/01-crossing/`).
 - **Universe `meta/` is the default; a story's `meta/` narrows it.** Same file names and layout, but a file only exists there when that story needs to say something more specific — its own `voice.md`, `timeline.md`, or `threads.md`, or a story-only `<topic>.md` like `beats.md`. Never copy a universe file down; the one-file rule spans both levels.
 - **People live in `characters/`, places in `places/`** — a place file links to its residents, never hosts them. (A settlement can have both: `places/reedsport.md` and `characters/reedsport.md`; folder-scoped routes keep slugs distinct.)
-- **One slug per character.** It's the name the narration uses (`harper`, not `rebecca-reyes`), with a surname only to break a collision. The same slug names their file, fills a scene's `<pov>`, and appears in `characters:` lists. The slug is only a key: the character's `name` is still their real name.
+- **One slug per character: their full name.** The slug is the file name (`rebecca-reyes.md`, not `harper.md`), and the same slug appears in `characters:` lists. A scene's `<pov>` stays the short name the narration uses (`harper`); the generator matches it to the character through `name` and `aka`. The slug is only a key: the character's `name` is still their real name.
 - **Substantial character → own file.** Texture character → a `###` heading in `supporting.md` or a group file, so it's still linkable.
 - **Group pages** (a family, a pair) stay short: a line of context and links to the member files. `characters/README.md` lists *every* named character and links through the groups.
 - **A fact lives in exactly one file**; everything else links to it. When content outgrows its host (a writing system, a language), promote it to a top-level `<topic>.md` and leave links behind.
@@ -61,11 +61,11 @@ title: The Crossing
 ---
 ```
 
-**Scenes** — for stories told by date and point of view: `YYYY/YYYY-MM-DD-NN-<pov>.md`. `NN` orders events within a day; the same date and `NN` under a different `<pov>` is the same event retold. `<pov>` is a character slug, or a short label when no one character holds the scene (`montage`). Date and POV come from the filename and nowhere else. A year with too many scenes to browse (GitHub lists at most 1,000 files per folder) may file them in day folders, `YYYY/YYYY-MM-DD/YYYY-MM-DD-NN-<pov>.md`; the filename stays the same and the folder never reaches a URL. Frontmatter:
+**Scenes** — for stories told by date and point of view: `YYYY/YYYY-MM-DD-NN-<pov>.md`. `NN` orders events within a day; the same date and `NN` under a different `<pov>` is the same event retold. `<pov>` is the short name the narration uses for the point-of-view character, or a short label when no one character holds the scene (`montage`). Date and POV come from the filename and nowhere else. A year with too many scenes to browse (GitHub lists at most 1,000 files per folder) may file them in day folders, `YYYY/YYYY-MM-DD/YYYY-MM-DD-NN-<pov>.md`; the filename stays the same and the folder never reaches a URL. Frontmatter:
 
 ```yaml
 ---
-characters: [harper, cassie]   # slugs of everyone on page
+characters: [rebecca-reyes, cassandra-king]   # full-name slugs of everyone on page
 title: First Day               # optional
 until: 2035-03-17              # optional; last day of a scene spanning several
 arc: harper-first-week         # optional; the thread of scenes this one belongs to
