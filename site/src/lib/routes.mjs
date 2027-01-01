@@ -34,7 +34,10 @@ export function routeForRepoPath(repoPath) {
 // Resolve a relative markdown link from a source file (repo-relative) to a route.
 export function resolveMdLink(sourceRepoPath, href) {
   if (/^[a-z]+:\/\//i.test(href) || href.startsWith("/") || href.startsWith("#")) return null;
-  const [file, anchor] = href.split("#");
+  const [target, anchor] = href.split("#");
+  // A link to a folder (story/01-crossing/, meta/characters) means that folder's README.
+  const isFolder = target.endsWith("/") || !/\.[a-z0-9]+$/i.test(target);
+  const file = isFolder ? `${target.replace(/\/$/, "")}/README.md` : target;
   if (!/\.(md|svg|png|jpe?g|webp)$/i.test(file)) return null;
   const dir = path.posix.dirname(sourceRepoPath.replace(/\\/g, "/"));
   const resolved = path.posix.normalize(path.posix.join(dir, file));

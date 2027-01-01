@@ -152,7 +152,10 @@ export async function buildRoster(readme, entries, readmePath) {
         // Full name first; the everyday name beneath, when there is a different one.
         const fullName = (isOwnPage && entry.data?.name) || who.real || who.label;
         const everyday = isOwnPage ? entry.data?.aka?.[0] ?? null : who.real ? who.label : null;
-        const also = everyday && plain(String(everyday)).toLowerCase() !== plain(fullName).toLowerCase() ? String(everyday) : null;
+        // Nothing beneath when the everyday name is just the start of the full one ("Kelsey" for "Kelsey Carter").
+        const full = plain(fullName).toLowerCase();
+        const short = everyday ? plain(String(everyday)).toLowerCase() : "";
+        const also = short && short !== full && !full.startsWith(`${short} `) ? String(everyday) : null;
         rows.push({
           sort: plain(fullName).replace(/^the\s+/i, ""),
           href: route,
