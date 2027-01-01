@@ -19,7 +19,7 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
   side/
     <story-slug>/            # optional; a side story: same files, no number (see Routing rules)
   meta/
-    README.md                # index: map of everything + conventions
+    README.md                # index of everything, by section + conventions
     universe.md              # setting, factions, systems, glossary
     timeline.md              # optional event spine
     calendar.md              # optional; school-year overlay for the site calendar
@@ -106,7 +106,7 @@ font: kesh.woff2        # optional; a file in the repo's fonts/ folder
 
 ## Documents
 
-An in-world document the reader should see (a note, a drawn map) is an image in `meta/documents/` (`.svg`, `.png`, `.jpg`, `.webp`). Link it from the sentence that shows it: `[✉](../../meta/documents/<name>.svg "What it is")`. On the site the link opens the image in place; the link text is the icon, the title its caption.
+An in-world document the reader should see (a note, a drawn map) is an image in `meta/documents/` (`.svg`, `.png`, `.jpg`, `.webp`). Link it from the sentence that shows it: `[✉](../../meta/documents/<name>.svg "What it is")`. On the site the link opens the image in place; the link text is the icon, the title its caption. A meta page can also show one inline: `![What it is](documents/<name>.svg)`.
 
 ## Character roster
 

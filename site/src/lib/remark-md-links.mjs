@@ -1,4 +1,4 @@
-// Rewrites relative .md links in meta/story markdown into site routes,
+// Rewrites relative links in meta/story markdown into site routes,
 // so the repo's own hyperlinks work unchanged on the site.
 import { visit } from "unist-util-visit";
 import path from "node:path";
@@ -13,7 +13,8 @@ export default function remarkMdLinks() {
     if (idx === -1) return;
     const repoPath = abs.slice(idx + marker.length);
 
-    visit(tree, "link", (node) => {
+    // Links, and images of in-world documents (meta/documents/).
+    visit(tree, ["link", "image"], (node) => {
       const rewritten = resolveMdLink(repoPath, node.url);
       if (rewritten) node.url = rewritten;
     });

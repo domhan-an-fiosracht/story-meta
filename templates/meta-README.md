@@ -2,16 +2,29 @@
 
 Reference material for keeping every story in this universe consistent. Structure follows the [story-meta](https://github.com/domhan-an-fiosracht/story-meta) conventions.
 
-## Map
+## The world
 
 | | |
 |---|---|
 | [universe.md](universe.md) | Setting, factions, systems, glossary |
 | [timeline.md](timeline.md) | Event spine (delete this row if there's no timeline) |
-| [voice.md](voice.md) | What the books sound like, and their known failure modes |
-| [threads.md](threads.md) | Open threads, promises to the reader, Chekhov inventory |
 | [characters/](characters/README.md) | Full roster |
 | [places/](places/README.md) | Index of places |
+
+## Languages
+
+Delete this section if the universe has none. One row per language or writing system.
+
+| | |
+|---|---|
+| [<Language>](<language>.md) | Who speaks it — lexicon |
+
+## The writing
+
+| | |
+|---|---|
+| [voice.md](voice.md) | What the books sound like, and their known failure modes |
+| [threads.md](threads.md) | Open threads, promises to the reader, Chekhov inventory |
 
 ## Conventions
 

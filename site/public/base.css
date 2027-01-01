@@ -71,6 +71,7 @@ main { max-width: var(--measure); margin: 0 auto; }
 .prose pre code { background: none; padding: 0; }
 .prose del { color: var(--ink-soft); }
 .prose img { max-width: 100%; height: auto; }
+.prose td img { max-width: none; vertical-align: middle; }
 
 /* Chapter reading */
 .chapter .prose > p:first-of-type::first-letter {
