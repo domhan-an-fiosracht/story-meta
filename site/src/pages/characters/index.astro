@@ -41,7 +41,7 @@ const jump = roster.sections.filter((s) => s.level === 2 && s.total > 0);
                   <div class="who">
                     {r.href ? <a href={r.href} set:html={r.label} /> : <span class="label" set:html={r.label} />}
                     {r.rest && <span class="rest" set:html={` ${r.rest}`} />}
-                    {r.real && <span class="real" set:html={r.real} />}
+                    {r.also && <span class="also" set:html={r.also} />}
                   </div>
                   <div class="what" set:html={r.what} />
                   <div class="first">{r.offpage ? "not yet" : <span set:html={r.first} />}</div>

@@ -107,7 +107,7 @@ main { max-width: var(--measure); margin: 0 auto; }
 .roster-row.own .who > a { font-weight: 700; }
 .roster-row .who .label { color: var(--ink-strong); }
 .roster-row .who .rest { font-size: 0.9rem; }
-.roster-row .who .real { display: block; font-size: 0.8rem; color: var(--ink-soft); letter-spacing: 0.02em; }
+.roster-row .who .also { display: block; font-size: 0.8rem; color: var(--ink-soft); letter-spacing: 0.02em; }
 .roster-row .what { min-width: 0; font-size: 0.95rem; }
 .roster-row .first { font-size: 0.82rem; color: var(--ink-soft); text-align: right; font-variant-numeric: tabular-nums; max-width: 11rem; }
 .roster-row .first a { color: inherit; }
@@ -282,3 +282,8 @@ html:not([data-fl="english"]) .fl-ref .fl-rom { display: inline !important; }
 #doc-view img { display: block; max-width: 100%; max-height: 94vh; width: auto; height: auto; margin: 0 auto; }
 #doc-view form { position: sticky; top: 0; height: 0; text-align: right; }
 #doc-view button { font: inherit; font-size: 1.4rem; line-height: 1; width: 2rem; height: 2rem; margin: 0.4rem; border: 0; border-radius: 50%; cursor: pointer; color: #fff; background: rgba(0, 0, 0, 0.55); }
+
+/* The meta index (/meta/) */
+.meta-group { margin-bottom: 2rem; }
+.meta-group h2 { font-size: 1.1rem; color: var(--ink-soft); font-weight: 400; font-style: italic; margin: 0 0 0.2rem; }
+.meta-notes { margin-top: 3rem; padding-top: 1rem; border-top: 3px double var(--rule); font-size: 0.95rem; }

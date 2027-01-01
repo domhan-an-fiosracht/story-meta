@@ -15,13 +15,13 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
         YYYY-MM-DD-NN-<pov>.md …  # …a scene story (see Story files)
         YYYY-MM-DD/               # optional day folder for big years
           YYYY-MM-DD-NN-<pov>.md …
-      meta/                  # optional; only what this story needs to narrow
+      meta/                  # optional; recap.md, plus only what this story needs to narrow
   side/
     <story-slug>/            # optional; a side story: same files, no number (see Routing rules)
   meta/
-    README.md                # index of everything, by section + conventions
+    README.md                # this universe's conventions; the site builds the index itself
     universe.md              # setting, factions, systems, glossary
-    timeline.md              # optional event spine
+    timeline.md              # optional event spine: a line or two per chapter
     calendar.md              # optional; school-year overlay for the site calendar
     voice.md                 # style guide + known failure modes
     threads.md               # open threads / Chekhov inventory
@@ -50,9 +50,10 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
 - **Substantial character → own file.** Texture character → a `###` heading in `supporting.md` or a group file, so it's still linkable.
 - **Group pages** (a family, a pair) stay short: a line of context and links to the member files. `characters/README.md` lists *every* named character and links through the groups.
 - **A fact lives in exactly one file**; everything else links to it. When content outgrows its host (a writing system, a language), promote it to a top-level `<topic>.md` and leave links behind.
+- **A chapter's recap lives with its story**, in `story/NN-<story-slug>/meta/recap.md`: one `## Ch N` section per chapter, as beat-by-beat as whoever drafts next needs. The site doesn't show it. `timeline.md` stays a spine: a line or two per chapter, so it can be read in one sitting.
 - **`timeline.md` is optional.** Add it when chronology isn't already carried by the story files (scene filenames, date lines), or when stories need to agree on when something happened.
 - **Drafts are not canon.** Prior drafts, sketches, planning notes, and outtakes go in `drafts/`, organized however is useful. Nothing there is parsed, cited, or checked for consistency.
-- `README.md` files are indexes, not content.
+- `README.md` files are indexes, not content. The exception is `meta/README.md`, which holds the universe's conventions: the site builds the meta index from the files themselves, by their titles, so nothing there is listed by hand.
 - Workflow docs (how a story gets written) may live at a repo's root, but never redefine this layout. Site configuration belongs to the generator, not the repo.
 
 ## Story files
@@ -132,9 +133,9 @@ One or two lines of intro.
 ```
 
 - **Sections** are `##` headings (factions, groups, "Mentioned only"); `###` nests a subsection under a `##` part. A trailing `([group](<group>.md))` on the heading links the group page.
-- **Who** is the link and nothing else: the name the narration uses. The generator adds the real name from the linked file's `name` and bolds everyone with their own file. For a texture character with a real name and no file, write it after a colon: `[Mags](crew.md#mags): Margaret Doyle`.
+- **Who** is the link and nothing else: the character's full name, as in their file's `name`. The site shows that name as the link and puts the file's first `aka` beneath it, as the name people actually use, so list the everyday name or code name first in `aka`. Everyone with their own file is bold. For a texture character with a real name and no file, link the everyday name and write the real one after a colon, `[Mags](crew.md#mags): Margaret Doyle`; it is shown the same way, full name first.
 - **What** is one line, optional. **First** is a citation, optional; when a table has a First column, an empty cell means not yet on page and the row is dimmed.
-- One person per row, so every row links somewhere. Rows render alphabetically by the Who name (a leading "The" is ignored), so write them in any order.
+- One person per row, so every row links somewhere. Rows render alphabetically by the full name (a leading "The" is ignored), so write them in any order.
 - Text that isn't a `Who` table (a paragraph of one-line extras, a note) renders as-is inside its section.
 - The build warns about any character file the roster never links.
 
@@ -145,7 +146,7 @@ Every content page in `characters/`, `places/`, and top-level lore specs opens w
 ```yaml
 ---
 name: Alyssa            # real name, never a nickname
-type: character         # character | place | group | lore | language | story
+type: character         # character | place | group | lore | language | script | story
 aka: [Muninn, the quartermaster]   # every OTHER name; never the character's own first name
 group: ravens           # optional; slug of the group page
 ---
@@ -210,6 +211,6 @@ When a chapter or scene lands:
 
 1. Update touched character/place files; cite it.
 2. Move resolved threads out of `threads.md`; add new ones.
-3. Extend `timeline.md` if the story keeps one; update the story `README.md`'s current-state line.
+3. Add the chapter's section to the story's `meta/recap.md` and its line to `timeline.md`, if the universe keeps them; update the story `README.md`'s current-state line.
 4. New named character → roster entry in `characters/README.md`, plus a file or heading.
 5. `voice.md` only changes when the book's voice does — drift goes in its failure-modes list instead.

@@ -15,10 +15,7 @@ const nav = [
   ["/characters/", "Characters", "characters"],
   ["/places/", "Places", "places"],
   ...(hasMap ? [["/map/", "Map", "map"]] : []),
-  ...ifLore("universe", "Universe"),
-  ...ifLore("timeline", "Timeline"),
   ...ifLore("calendar", "Calendar"),
-  ...ifLore("threads", "Threads"),
   ["/meta/", "Meta", "meta"],
 ];
 // A universe with a language file gets the reading-mode switch, and a

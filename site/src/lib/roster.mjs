@@ -6,8 +6,10 @@
 //   ## Section ([group](x.md))       any ##/### heading; a trailing ([group](x.md)) is the group page link
 //   | Who | What | First |            a table whose first column is "Who" becomes roster rows
 //
-// Who = a link, optionally followed by ": Real Name" (otherwise the real name comes from the
-// linked file's `name` frontmatter). What and First are optional columns. With a First column,
+// Who = a link. A character with their own file is shown by that file's `name` (their
+// full name), with its first `aka` beneath as the name people actually use. A texture
+// character may follow the link with ": Real Name", which is shown the same way.
+// What and First are optional columns. With a First column,
 // an empty First cell means "not yet on page". Anything else in a section renders as markdown.
 import { pathToFileURL } from "node:url";
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
@@ -147,13 +149,15 @@ export async function buildRoster(readme, entries, readmePath) {
         const entry = own ? bySlug.get(own) : null;
         const isOwnPage = !!entry && entry.data?.type !== "group";
         if (own) linked.add(own);
-        const fmName = isOwnPage ? entry.data?.name : null;
-        // Skip the frontmatter name when the label already says it ("Wren / the Mechanic" -> Wren).
-        const real = who.real ?? (fmName && !plain(who.label).toLowerCase().includes(fmName.toLowerCase()) ? fmName : null);
+        // Full name first; the everyday name beneath, when there is a different one.
+        const fullName = (isOwnPage && entry.data?.name) || who.real || who.label;
+        const everyday = isOwnPage ? entry.data?.aka?.[0] ?? null : who.real ? who.label : null;
+        const also = everyday && plain(String(everyday)).toLowerCase() !== plain(fullName).toLowerCase() ? String(everyday) : null;
         rows.push({
+          sort: plain(fullName).replace(/^the\s+/i, ""),
           href: route,
-          label: await inline(who.label),
-          real: real ? await inline(real) : null,
+          label: await inline(fullName),
+          also: also ? await inline(also) : null,
           rest: await inline(who.rest),
           own: isOwnPage,
           what: await inline(r.what),
@@ -161,6 +165,7 @@ export async function buildRoster(readme, entries, readmePath) {
           offpage: b.hasFirst && !r.first.trim(),
         });
       }
+      rows.sort((a, b) => collator.compare(a.sort, b.sort));
       out.push({ kind: "rows", rows });
     }
     return out;

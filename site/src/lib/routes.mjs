@@ -19,6 +19,8 @@ export function routeForRepoPath(repoPath) {
   if ((m = anchorless.match(/^meta\/README\.md$/))) return "/meta/";
   if ((m = anchorless.match(/^meta\/(.+)\.md$/))) return `/${m[1]}/`;
   if ((m = anchorless.match(/^(?:story|side)\/([^/]+)\/README\.md$/))) return `/stories/${storySlug(m[1])}/`;
+  // A story's own meta/ (recaps, narrowed notes) is for the author; the site has no page for it.
+  if (/^(?:story|side)\/[^/]+\/meta\//.test(anchorless)) return null;
   // Scene files live under YYYY/ (and optionally YYYY-MM-DD/); the route is the filename.
   if ((m = anchorless.match(/^(?:story|side)\/([^/]+)\/\d{4}\/(?:\d{4}-\d{2}-\d{2}\/)?([^/]+)\.md$/)))
     return `/stories/${storySlug(m[1])}/${m[2]}/`;
