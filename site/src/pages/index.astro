@@ -1,18 +1,26 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import { groupStories } from "../lib/stories.mjs";
+import { allStories } from "../lib/stories.mjs";
 
-const stories = groupStories(await getCollection("stories"));
+const stories = await allStories();
+// The reading order first; side stories after it, under their own heading.
+const groups = [
+  ["Read", stories.filter((s) => !s.side)],
+  ["Side stories", stories.filter((s) => s.side)],
+];
 ---
 <Layout>
-  <h1 class="index-title">Read</h1>
-  <ul class="toc">
-    {stories.map((s) => (
-      <li>
-        <a href={`/stories/${s.slug}/`}>{s.readme?.data?.name ?? s.slug}</a>
-        <span class="hint">{s.parts.length} {s.parts[0]?.kind === "scene" ? "scenes" : "chapters"}</span>
-      </li>
-    ))}
-  </ul>
+  {groups.map(([heading, list]) => list.length > 0 && (
+    <>
+      <h1 class:list={["index-title", { "side-title": heading !== "Read" }]}>{heading}</h1>
+      <ul class="toc">
+        {list.map((s) => (
+          <li>
+            <a href={`/stories/${s.slug}/`}>{s.readme?.data?.name ?? s.slug}</a>
+            <span class="hint">{s.parts.length} {s.parts[0]?.kind === "scene" ? "scenes" : "chapters"}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
 </Layout>
