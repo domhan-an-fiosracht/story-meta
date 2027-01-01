@@ -101,7 +101,7 @@ font: kesh.woff2        # optional; a file in the repo's fonts/ folder
 
 - **Lexicon.** Any table in the file headed `| Term | Meaning |` lists the language's words, one per row; further columns (notes, citations) are the author's. The generator finds those words anywhere in a story's prose, whole words only and in any case, and attaches the meaning. Leave Meaning empty for a name or a word the text hasn't explained.
 - **Lines.** Something said or written in the language is wrapped by hand, inline: `<span lang="x-kesh" title="Good morning">…</span>`. `title` is the English; leave it off when the text never says what the line means. Lexicon words inside a line are not marked again.
-- **Script.** With `font`, the site draws the language in that font, and the text as typed becomes its romanization: shown on hover, and in place of the script in the English mode. The manuscript never changes. In the English mode, only lines with a `title` turn into English; single words stay as typed.
+- **Script.** With `font`, the site draws the language in that font, and the text as typed becomes its romanization: shown with the meaning on hover and above the script, and in place of the script in the English mode. The manuscript never changes. In the English mode, only lines with a `title` turn into English; single words stay as typed.
 - Words the narration uses as ordinary English (the name of the people, say) stay out of the lexicon.
 
 ## Documents

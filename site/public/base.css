@@ -250,10 +250,9 @@ html[data-fl="english"] .fl[data-kind="line"]:has(.fl-en):is(:hover, :focus) .fl
 .fl:focus { outline: none; }
 .fl:focus-visible { outline: 1px dotted var(--accent); outline-offset: 2px; }
 
-/* above: the gloss as ruby text; the romanization only when there is no meaning */
+/* above: the gloss as ruby text; for a script, the word as typed and then its meaning */
 html[data-fl="above"] .fl-tip { font-size: 0.55em; color: var(--ink-soft); }
-html[data-fl="above"] .fl-rom:has(+ .fl-en) { display: none; }
-html[data-fl="above"] .fl-rom + .fl-en::before { content: none; }
+html[data-fl="above"] .fl-rom { color: var(--ink); }
 
 /* english: a line with a translation reads in English; everything else reads
    as typed (a script falls back to its romanization) */
