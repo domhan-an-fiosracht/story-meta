@@ -4,7 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import { mappedPlaces } from "../../lib/map.mjs";
 
 // The index is built from the files themselves, by their own titles, so it never
-// drifts from what exists. meta/README.md supplies the conventions shown below it.
+// drifts from what exists. meta/README.md supplies the line of introduction shown below it.
 const entries = await getCollection("lore");
 const readme = entries.find((e) => e.id === "readme");
 const Content = readme ? (await render(readme)).Content : null;
