@@ -9,7 +9,7 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
   README.md                  # universe name + index of its stories
   story/
     NN-<story-slug>/         # one folder per story; NN = reading order
-      README.md              # story name + current-state line
+      README.md              # story name; optionally a tagline or description
       chapter-NN.md …        # a chapter story, or…
       YYYY/
         YYYY-MM-DD-NN-<pov>.md …  # …a scene story (see Story files)
@@ -50,7 +50,7 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
 - **Substantial character → own file.** Texture character → a `###` heading in `supporting.md` or a group file, so it's still linkable.
 - **Group pages** (a family, a pair) stay short: a line of context and links to the member files. `characters/README.md` lists *every* named character and links through the groups.
 - **A fact lives in exactly one file**; everything else links to it. When content outgrows its host (a writing system, a language), promote it to a top-level `<topic>.md` and leave links behind.
-- **A chapter's recap lives with its story**, in `story/NN-<story-slug>/meta/recap.md`: one `## Ch N` section per chapter, as beat-by-beat as whoever drafts next needs. The site doesn't show it. `timeline.md` stays a spine: a line or two per chapter, so it can be read in one sitting.
+- **A chapter's recap lives with its story**, in `story/NN-<story-slug>/meta/recap.md`: a `## Where it stands` section first (what's written, the last beat, what's next), then one `## Ch N` section per chapter, as beat-by-beat as whoever drafts next needs. Where the manuscript stands goes here and never in the story's `README.md`, which the site shows to readers. The site doesn't show it. `timeline.md` stays a spine: a line or two per chapter, so it can be read in one sitting.
 - **`timeline.md` is optional.** Add it when chronology isn't already carried by the story files (scene filenames, date lines), or when stories need to agree on when something happened.
 - **Drafts are not canon.** Prior drafts, sketches, planning notes, and outtakes go in `drafts/`, organized however is useful. Nothing there is parsed, cited, or checked for consistency.
 - `README.md` files are indexes, not content. The exception is `meta/README.md`, which is a line on what the folder is and a link back here: the site builds the meta index from the files themselves, by their titles, so nothing is listed by hand, and the conventions live in this file only.
@@ -211,6 +211,6 @@ When a chapter or scene lands:
 
 1. Update touched character/place files; cite it.
 2. Move resolved threads out of `threads.md`; add new ones.
-3. Add the chapter's section to the story's `meta/recap.md` and its line to `timeline.md`, if the universe keeps them; update the story `README.md`'s current-state line.
+3. Add the chapter's section to the story's `meta/recap.md` and its line to `timeline.md`, if the universe keeps them; update the recap's "Where it stands" section.
 4. New named character → roster entry in `characters/README.md`, plus a file or heading.
 5. `voice.md` only changes when the book's voice does — drift goes in its failure-modes list instead.

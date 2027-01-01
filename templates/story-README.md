@@ -5,4 +5,4 @@ type: story
 
 # <Story Title>
 
-<Current-state line: where the manuscript stands — chapter or scene in progress, its last beat.>
+<Optional: a tagline or a short description. Where the manuscript stands goes in meta/recap.md.>
