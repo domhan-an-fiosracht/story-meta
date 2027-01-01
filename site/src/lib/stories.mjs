@@ -36,6 +36,45 @@ export function parseStoryEntry(entry) {
   return { kind: "other", dir, slug, order, id: flat, entry };
 }
 
+// Episodes and seasons. A chapter with `episode: <title>` opens an episode, and the
+// chapters after it belong to it until the next one opens. `season: <n>` on a chapter
+// opens a season the same way and restarts the episode count. Chapters before the
+// first `episode:` belong to none.
+function markEpisodes(parts) {
+  let season = null;
+  let episode = null;
+  let count = 0;
+  for (const p of parts) {
+    if (p.kind !== "chapter") continue;
+    const data = p.entry.data ?? {};
+    if (data.season != null && data.season !== season) {
+      season = data.season;
+      count = 0;
+      episode = null;
+    }
+    if (data.episode) {
+      count += 1;
+      episode = { season, number: count, title: String(data.episode), first: p.id };
+    }
+    p.episode = episode;
+  }
+}
+
+export function episodeLabel(episode) {
+  return `Episode ${episode.number} \u2014 ${episode.title}`;
+}
+
+// A chapter story's contents: runs of chapters, each under its episode (or none).
+export function episodeGroups(parts) {
+  const groups = [];
+  for (const p of parts) {
+    const last = groups[groups.length - 1];
+    if (last && last.episode === (p.episode ?? null)) last.parts.push(p);
+    else groups.push({ episode: p.episode ?? null, parts: [p] });
+  }
+  return groups;
+}
+
 export function groupStories(entries) {
   const stories = new Map();
   for (const e of entries) {
@@ -52,6 +91,7 @@ export function groupStories(entries) {
         ? a.date.localeCompare(b.date) || a.n - b.n || a.pov.localeCompare(b.pov)
         : (a.n ?? 0) - (b.n ?? 0)
     );
+    markEpisodes(s.parts);
   }
   return [...stories.values()].sort((a, b) => a.order - b.order);
 }

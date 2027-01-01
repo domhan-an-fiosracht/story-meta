@@ -291,3 +291,8 @@ html:not([data-fl="english"]) .fl-ref .fl-rom { display: inline !important; }
 .toc.stories .story-line { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
 .toc.stories .blurb { font-size: 0.95rem; color: var(--ink-soft); }
 .toc.stories .blurb > :last-child { margin-bottom: 0; }
+
+/* Episodes and seasons in a chapter story */
+h2.season { font-size: 1.35rem; color: var(--ink-strong); margin: 2.6rem 0 0.2rem; }
+h3.episode { font-size: 1.05rem; font-weight: 400; font-style: italic; color: var(--ink-soft); margin: 1.6rem 0 0.1rem; }
+.episode-line { font-size: 0.9rem; font-style: italic; color: var(--ink-soft); margin: 0 0 0.3rem; }

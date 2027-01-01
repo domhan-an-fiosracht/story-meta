@@ -66,8 +66,12 @@ A story is chapters or scenes, never both.
 ```yaml
 ---
 title: The Crossing
+episode: The Ferry Job    # optional; this chapter opens an episode
+season: 1                 # optional; this chapter opens a season
 ---
 ```
+
+**Episodes and seasons** are for a story told as cases or installments. `episode:` goes on the first chapter of an episode only: the chapters after it belong to that episode until another chapter opens the next. `season:` works the same way and restarts the episode count. Chapter numbers stay continuous across the whole story, so citations don't change. The site numbers the episodes, groups the contents page under them, and names the episode above each chapter's title. The recap keeps one `## Episode N` section per episode where that serves better than one per chapter.
 
 **Scenes** — for stories told by date and point of view: `YYYY/YYYY-MM-DD-NN-<pov>.md`. `NN` orders events within a day; the same date and `NN` under a different `<pov>` is the same event retold. `<pov>` is the short name the narration uses for the point-of-view character, or a short label when no one character holds the scene (`montage`). Date and POV come from the filename and nowhere else. A year with too many scenes to browse (GitHub lists at most 1,000 files per folder) may file them in day folders, `YYYY/YYYY-MM-DD/YYYY-MM-DD-NN-<pov>.md`; the filename stays the same and the folder never reaches a URL. Frontmatter:
 

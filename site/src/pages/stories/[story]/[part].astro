@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
 import Scene from "../../../components/Scene.astro";
 import SceneYear from "../../../components/SceneYear.astro";
-import { allStories, partTitle, bodyHasOwnHeading } from "../../../lib/stories.mjs";
+import { allStories, partTitle, bodyHasOwnHeading, episodeLabel } from "../../../lib/stories.mjs";
 import { sceneStories } from "../../../lib/scenes.mjs";
 
 // One route for every page inside a story: chapters, scenes, and (for scene
@@ -40,12 +40,15 @@ const props = Astro.props;
 const storyBase = `/stories/${Astro.params.story}/`;
 const Content = props.kind === "chapter" ? (await render(props.p.entry)).Content : null;
 const title = props.kind === "chapter" ? partTitle(props.p) : null;
+const episode = props.kind === "chapter" ? props.p.episode : null;
+const seasonLabel = episode?.season != null ? `Season ${episode.season} \u00b7 ` : "";
 ---
 {props.kind === "scene" && <Scene sc={props.sc} storyName={props.storyName} />}
 {props.kind === "year" && <SceneYear {...props} />}
 {props.kind === "chapter" && (
   <Layout title={`${title} — ${props.storyName}`} section="stories">
     <article class="chapter">
+      {episode && <p class="episode-line">{seasonLabel}{episodeLabel(episode)}</p>}
       <div class="prose">
         {!bodyHasOwnHeading(props.p) && <h1>{title}</h1>}
         <Content />

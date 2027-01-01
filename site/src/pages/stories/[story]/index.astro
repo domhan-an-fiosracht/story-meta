@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
-import { allStories, partTitle, bodyStartsWithHeading } from "../../../lib/stories.mjs";
+import { allStories, partTitle, bodyStartsWithHeading, episodeGroups, episodeLabel } from "../../../lib/stories.mjs";
 import { sceneIndex, sceneLabel } from "../../../lib/scenes.mjs";
 
 export async function getStaticPaths() {
@@ -13,6 +13,12 @@ const Content = s.readme ? (await render(s.readme)).Content : null;
 const name = s.readme?.data?.name ?? s.slug;
 // A scene story's contents is its years; each year page lists its days.
 const idx = await sceneIndex(s.slug);
+// A chapter story's contents, under episode and season headings when it has them.
+const groups = idx ? [] : episodeGroups(s.parts);
+const opensSeason = (i) => {
+  const season = groups[i].episode?.season;
+  return season != null && season !== groups[i - 1]?.episode?.season;
+};
 ---
 <Layout title={name} section="stories">
   <div class="prose">
@@ -28,10 +34,16 @@ const idx = await sceneIndex(s.slug);
       ))}
     </ul>
   ) : (
-    <ul class="toc">
-      {s.parts.map((p) => (
-        <li><a href={`/stories/${s.slug}/${p.id}/`}>{partTitle(p)}</a></li>
-      ))}
-    </ul>
+    groups.map((g, i) => (
+      <>
+        {opensSeason(i) && <h2 class="season">Season {g.episode.season}</h2>}
+        {g.episode && <h3 class="episode">{episodeLabel(g.episode)}</h3>}
+        <ul class="toc">
+          {g.parts.map((p) => (
+            <li><a href={`/stories/${s.slug}/${p.id}/`}>{partTitle(p)}</a></li>
+          ))}
+        </ul>
+      </>
+    ))
   )}
 </Layout>
