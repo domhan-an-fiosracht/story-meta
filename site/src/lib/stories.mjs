@@ -1,4 +1,16 @@
+import { getCollection } from "astro:content";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { storySlug } from "./routes.mjs";
+
+// Every story: the numbered reading order (story/NN-<slug>/), then the side
+// stories (side/<slug>/), which carry no number and sort by name.
+export async function allStories() {
+  const hasSide = existsSync(resolve(process.cwd(), "story-content/side"));
+  const side = groupStories(hasSide ? await getCollection("side") : []).map((s) => ({ ...s, side: true }));
+  side.sort((a, b) => a.slug.localeCompare(b.slug));
+  return [...groupStories(await getCollection("stories")), ...side];
+}
 
 // Entry ids look like "01-crossing/chapter-12", "01-crossing/README",
 // or "02-foo/2035/2035-03-17-01-harper" for scene stories (optionally with a

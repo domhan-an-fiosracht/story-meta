@@ -1,5 +1,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import { existsSync } from "node:fs";
 
 const pageSchema = z
   .object({
@@ -35,10 +36,19 @@ const stories = defineCollection({
   schema: pageSchema,
 });
 
+// Side stories: side/<slug>/, same files as a story, outside the reading order.
+// Most universes have none, so only glob the folder when it exists.
+const side = defineCollection({
+  loader: existsSync("./story-content/side")
+    ? glob({ pattern: ["*/**/*.md", "!*/meta/**"], base: "./story-content/side" })
+    : () => [],
+  schema: pageSchema,
+});
+
 // The universe repo's root README.
 const root = defineCollection({
   loader: glob({ pattern: "README.md", base: "./story-content" }),
   schema: pageSchema,
 });
 
-export const collections = { characters, places, lore, stories, root };
+export const collections = { characters, places, lore, stories, side, root };

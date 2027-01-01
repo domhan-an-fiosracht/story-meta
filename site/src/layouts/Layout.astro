@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { THEME, universeName } from "../lib/site.mjs";
 import { mappedPlaces } from "../lib/map.mjs";
+import { languages } from "../lib/languages.mjs";
 
 const { title, section } = Astro.props;
 const name = await universeName();
@@ -20,6 +21,18 @@ const nav = [
   ...ifLore("threads", "Threads"),
   ["/meta/", "Meta", "meta"],
 ];
+// A universe with a language file gets the reading-mode switch, and a
+// @font-face for each language drawn in its own script.
+const langs = languages();
+const fontCss = langs
+  .filter((l) => l.font)
+  .map(
+    (l) =>
+      `@font-face{font-family:"fl-${l.lang}";src:url("/fonts/${l.font}");font-display:block}` +
+      `.fl[lang="${l.lang}"] .fl-src{font-family:"fl-${l.lang}",var(--serif)}`
+  )
+  .join("");
+const restoreMode = `try{var m=localStorage.getItem("fl");if(m)document.documentElement.dataset.fl=m}catch(e){}`;
 ---
 <!doctype html>
 <html lang="en">
@@ -30,6 +43,8 @@ const nav = [
     <link rel="stylesheet" href="/base.css" />
     <!-- Theme loads after base so its :root tokens win the cascade. -->
     <link rel="stylesheet" href={`/themes/${THEME}.css`} />
+    {fontCss && <style is:inline set:html={fontCss}></style>}
+    {langs.length > 0 && <script is:inline set:html={restoreMode}></script>}
   </head>
   <body>
     <header class="site">
@@ -40,6 +55,13 @@ const nav = [
             <a href={href} aria-current={section === key ? "page" : undefined}>{label}</a>
           ))}
         </nav>
+        {langs.length > 0 && (
+          <div class="fl-switch" role="group" aria-label="Other languages">
+            <button type="button" data-fl="hover" title="Original text; English on hover">Original</button>
+            <button type="button" data-fl="above" title="English above the original">Both</button>
+            <button type="button" data-fl="english" title="English; original on hover">English</button>
+          </div>
+        )}
       </div>
     </header>
     <div class="frame">
@@ -47,5 +69,37 @@ const nav = [
         <slot />
       </main>
     </div>
+    <script is:inline>
+      // Reading mode for other languages: remembered per browser.
+      (() => {
+        const root = document.documentElement;
+        const buttons = document.querySelectorAll(".fl-switch button");
+        const show = () => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fl === (root.dataset.fl || "hover"))));
+        buttons.forEach((b) => b.addEventListener("click", () => {
+          root.dataset.fl = b.dataset.fl;
+          try { localStorage.setItem("fl", b.dataset.fl); } catch (e) {}
+          show();
+        }));
+        show();
+      })();
+      // Links to in-world documents (meta/documents/) open in place.
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest?.('a[href^="/documents/"]');
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !HTMLDialogElement.prototype.showModal) return;
+        e.preventDefault();
+        let d = document.getElementById("doc-view");
+        if (!d) {
+          d = document.createElement("dialog");
+          d.id = "doc-view";
+          d.innerHTML = '<form method="dialog"><button aria-label="Close">×</button></form><img alt="">';
+          d.addEventListener("click", (ev) => { if (ev.target === d) d.close(); });
+          document.body.append(d);
+        }
+        const img = d.querySelector("img");
+        img.src = a.getAttribute("href");
+        img.alt = a.title || a.textContent.trim();
+        d.showModal();
+      });
+    </script>
   </body>
 </html>

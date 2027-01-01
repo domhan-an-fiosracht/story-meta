@@ -3,3 +3,5 @@ dist/
 .astro/
 story-content
 public/themes/repo.css
+public/fonts/
+public/documents/

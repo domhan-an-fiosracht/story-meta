@@ -1,15 +1,15 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
 import Scene from "../../../components/Scene.astro";
 import SceneYear from "../../../components/SceneYear.astro";
-import { groupStories, partTitle, bodyHasOwnHeading } from "../../../lib/stories.mjs";
+import { allStories, partTitle, bodyHasOwnHeading } from "../../../lib/stories.mjs";
 import { sceneStories } from "../../../lib/scenes.mjs";
 
 // One route for every page inside a story: chapters, scenes, and (for scene
 // stories) one index page per year.
 export async function getStaticPaths() {
-  const stories = groupStories(await getCollection("stories"));
+  const stories = await allStories();
   const scened = await sceneStories();
   return stories.flatMap((s) => {
     const storyName = s.readme?.data?.name ?? s.slug;

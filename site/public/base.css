@@ -218,3 +218,67 @@ body:has(#territory) main { flex: 1; display: flex; flex-direction: column; min-
 .cal-scenes { position: absolute; right: 0.2rem; bottom: 0.15rem; min-width: 1.3em; padding: 0 0.3em; text-align: center; border-radius: 1em; border: 1px solid var(--rule); background: var(--bg); color: var(--ink-soft); text-decoration: none; font-size: 0.68rem; line-height: 1.5; }
 .cal-scenes:hover { color: var(--accent); border-color: var(--accent); }
 ul.years .hint { margin-left: 0.6em; }
+
+/* Side stories on the stories index */
+.side-title { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 3px double var(--rule); }
+
+/* Other languages (see lib/rehype-foreign.mjs). Each marked run is a ruby:
+   .fl-src is the original, .fl-tip the gloss. Three reading modes, set on
+   <html data-fl>: hover (default), above, english. */
+.fl-switch { margin-left: auto; display: flex; font-size: 0.8rem; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.fl-switch button { font: inherit; color: var(--ink-soft); background: none; border: 0; padding: 0.15rem 0.6rem; cursor: pointer; }
+.fl-switch button + button { border-left: 1px solid var(--rule); }
+.fl-switch button[aria-pressed="true"] { background: var(--surface); color: var(--accent); }
+
+.fl { position: relative; }
+ruby.fl { cursor: help; }
+.fl[data-script] .fl-src { font-style: normal; font-size: 1.3em; line-height: 1; }
+html:not([data-fl="english"]) .fl[data-script] .fl-src em { font-style: normal; }
+.fl-tip { font-style: normal; font-weight: 400; }
+.fl-rom + .fl-en::before { content: " · "; color: var(--ink-soft); }
+
+/* hover and english: one half sits in the line, the other pops up above it */
+html:not([data-fl="above"]) .fl-tip,
+html[data-fl="english"] .fl[data-kind="line"]:has(.fl-en) .fl-src { display: none; }
+html:not([data-fl="above"]) .fl:is(:hover, :focus) .fl-tip,
+html[data-fl="english"] .fl[data-kind="line"]:has(.fl-en):is(:hover, :focus) .fl-src {
+  display: block; position: absolute; z-index: 5; bottom: calc(100% + 0.25rem); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: min(28rem, 80vw); padding: 0.25rem 0.6rem; text-align: center;
+  font-size: 0.85rem; line-height: 1.4; color: var(--ink-strong);
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.fl:focus { outline: none; }
+.fl:focus-visible { outline: 1px dotted var(--accent); outline-offset: 2px; }
+
+/* above: the gloss as ruby text; the romanization only when there is no meaning */
+html[data-fl="above"] .fl-tip { font-size: 0.55em; color: var(--ink-soft); }
+html[data-fl="above"] .fl-rom:has(+ .fl-en) { display: none; }
+html[data-fl="above"] .fl-rom + .fl-en::before { content: none; }
+
+/* english: a line with a translation reads in English; everything else reads
+   as typed (a script falls back to its romanization) */
+html[data-fl="english"] .fl:not([data-kind="line"]:has(.fl-en)) .fl-src { font-family: inherit; font-style: inherit; font-size: inherit; line-height: inherit; }
+html[data-fl="english"] .fl-rom, html[data-fl="english"] .fl-rom + .fl-en::before { display: none; }
+html[data-fl="english"] .fl[data-kind="line"]:has(.fl-en) .fl-tip {
+  display: inline; position: static; transform: none; padding: 0; border: 0; box-shadow: none; background: none;
+  font-size: inherit; line-height: inherit; color: inherit; font-style: inherit;
+}
+html[data-fl="english"] .fl[data-kind="line"]:has(.fl-en):is(:hover, :focus) .fl-src { font-style: normal; }
+html[data-fl="english"] .fl[data-kind="term"]:not(:has(.fl-en)) { cursor: inherit; }
+
+/* A language's own page: the script with its romanization beside it, always */
+html:not([data-fl="english"]) .fl-ref .fl-tip {
+  display: inline !important; position: static !important; transform: none !important; padding: 0 0 0 0.7em !important;
+  border: 0 !important; box-shadow: none !important; background: none !important; font-size: inherit !important; color: inherit !important;
+}
+html:not([data-fl="english"]) .fl-ref .fl-rom { display: inline !important; }
+.fl-ref .fl-en, .fl-ref .fl-en::before { display: none !important; }
+.fl-ref { cursor: inherit !important; }
+
+/* In-world documents: the link is an icon in the line, the document a dialog */
+.prose a[href^="/documents/"] { text-decoration: none; font-style: normal; padding: 0 0.15em; }
+#doc-view { padding: 0; border: 0; background: none; max-width: min(96vw, 60rem); max-height: 96vh; overflow: auto; }
+#doc-view::backdrop { background: rgba(0, 0, 0, 0.7); }
+#doc-view img { display: block; max-width: 100%; max-height: 94vh; width: auto; height: auto; margin: 0 auto; }
+#doc-view form { position: sticky; top: 0; height: 0; text-align: right; }
+#doc-view button { font: inherit; font-size: 1.4rem; line-height: 1; width: 2rem; height: 2rem; margin: 0.4rem; border: 0; border-radius: 50%; cursor: pointer; color: #fff; background: rgba(0, 0, 0, 0.55); }

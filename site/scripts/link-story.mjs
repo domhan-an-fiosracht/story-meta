@@ -1,7 +1,7 @@
 // Symlink the universe repo into the project so Vite/Astro can glob it,
 // and pick up the repo's own theme (theme.css at the repo root) if it has one.
 // Usage: STORY_PATH=/abs/path/to/universe-repo npm run build
-import { copyFileSync, existsSync, lstatSync, rmSync, symlinkSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, lstatSync, rmSync, symlinkSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -32,4 +32,16 @@ if (existsSync(repoTheme)) {
   console.log(`theme: ${repoTheme} -> public/themes/repo.css`);
 } else {
   rmSync(repoThemeDest, { force: true });
+}
+
+// Files the site serves as-is: the repo's fonts/ (a language's own script) and
+// meta/documents/ (in-world documents drawn as images).
+for (const [from, to] of [["fonts", "fonts"], ["meta/documents", "documents"]]) {
+  const src = resolve(abs, from);
+  const dest = resolve(here, "..", "public", to);
+  rmSync(dest, { recursive: true, force: true });
+  if (existsSync(src)) {
+    cpSync(src, dest, { recursive: true, filter: (f) => !f.endsWith(".md") });
+    console.log(`${from}/ -> public/${to}/`);
+  }
 }

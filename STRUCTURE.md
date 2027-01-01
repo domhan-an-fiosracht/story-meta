@@ -16,6 +16,8 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
         YYYY-MM-DD/               # optional day folder for big years
           YYYY-MM-DD-NN-<pov>.md …
       meta/                  # optional; only what this story needs to narrow
+  side/
+    <story-slug>/            # optional; a side story: same files, no number (see Routing rules)
   meta/
     README.md                # index: map of everything + conventions
     universe.md              # setting, factions, systems, glossary
@@ -24,6 +26,8 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
     voice.md                 # style guide + known failure modes
     threads.md               # open threads / Chekhov inventory
     <topic>.md               # optional standalone lore specs (e.g. a writing system)
+    <language>.md            # optional; a language other than the narration's (see Other languages)
+    documents/               # optional; in-world documents drawn as images (see Documents)
     characters/
       README.md              # the roster: every named character, linked (see Character roster)
       <slug>.md              # one file per substantial character
@@ -32,12 +36,14 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
     places/
       README.md              # index of places
       <place>.md             # one file per place (or tight cluster)
+  fonts/                     # optional; font files a language file names
   drafts/                    # optional; never parsed, never canon
 ```
 
 ## Routing rules
 
 - **Stories live in `story/NN-<story-slug>/`.** The number prefix sets reading order, so renumbering is a rename. A universe with one story still gets a folder (`story/01-crossing/`).
+- **Side stories live in `side/<story-slug>/`.** Same files as a story, but no number: a side story follows a side character and is not a step in the reading order. The site lists side stories under their own heading, after the numbered ones. Slugs are unique across `story/` and `side/` (both route to `/stories/<slug>/`), so citations work the same way: `(<story-slug> ch N)`.
 - **Universe `meta/` is the default; a story's `meta/` narrows it.** Same file names and layout, but a file only exists there when that story needs to say something more specific — its own `voice.md`, `timeline.md`, or `threads.md`, or a story-only `<topic>.md` like `beats.md`. Never copy a universe file down; the one-file rule spans both levels.
 - **People live in `characters/`, places in `places/`** — a place file links to its residents, never hosts them. (A settlement can have both: `places/reedsport.md` and `characters/reedsport.md`; folder-scoped routes keep slugs distinct.)
 - **One slug per character: their full name.** The slug is the file name (`rebecca-reyes.md`, not `harper.md`), and the same slug appears in `characters:` lists. A scene's `<pov>` stays the short name the narration uses (`harper`); the generator matches it to the character through `name` and `aka`. The slug is only a key: the character's `name` is still their real name.
@@ -78,6 +84,30 @@ The site reads a scene story in timeline order. With `arc`, it follows the arc i
 
 **Inside either:** `---` is a scene break. An optional `<!-- scene: slug -->` marker directly after a break (or at the top of the file) names the scene, so it can be addressed for rewrites and anchored by the generator. In-world date lines (*Day three. The last evening with power.*) are prose and stay in the text.
 
+## Other languages
+
+Text in a language other than the narration's is written as it sounds, and the site lets the reader choose how to see it: the original with English on hover (the default), English above the original, or English with the original on hover.
+
+A language gets a lore file, `meta/<language>.md`. Having one turns the switch on:
+
+```yaml
+---
+name: Kesh
+type: language
+lang: x-kesh            # the code chapters use; x-<name> for an invented language, es/fr/… for a real one
+font: kesh.woff2        # optional; a file in the repo's fonts/ folder
+---
+```
+
+- **Lexicon.** Any table in the file headed `| Term | Meaning |` lists the language's words, one per row; further columns (notes, citations) are the author's. The generator finds those words anywhere in a story's prose, whole words only and in any case, and attaches the meaning. Leave Meaning empty for a name or a word the text hasn't explained.
+- **Lines.** Something said or written in the language is wrapped by hand, inline: `<span lang="x-kesh" title="Good morning">…</span>`. `title` is the English; leave it off when the text never says what the line means. Lexicon words inside a line are not marked again.
+- **Script.** With `font`, the site draws the language in that font, and the text as typed becomes its romanization: shown on hover, and in place of the script in the English mode. The manuscript never changes. In the English mode, only lines with a `title` turn into English; single words stay as typed.
+- Words the narration uses as ordinary English (the name of the people, say) stay out of the lexicon.
+
+## Documents
+
+An in-world document the reader should see (a note, a drawn map) is an image in `meta/documents/` (`.svg`, `.png`, `.jpg`, `.webp`). Link it from the sentence that shows it: `[✉](../../meta/documents/<name>.svg "What it is")`. On the site the link opens the image in place; the link text is the icon, the title its caption.
+
 ## Character roster
 
 `characters/README.md` is the roster, and the generator renders it as the site's `/characters/` page. Every universe writes it in the same shape ([template](templates/characters-README.md)):
@@ -115,7 +145,7 @@ Every content page in `characters/`, `places/`, and top-level lore specs opens w
 ```yaml
 ---
 name: Alyssa            # real name, never a nickname
-type: character         # character | place | group | lore | story
+type: character         # character | place | group | lore | language | story
 aka: [Muninn, the quartermaster]   # every OTHER name; never the character's own first name
 group: ravens           # optional; slug of the group page
 ---

@@ -25,8 +25,13 @@ STORY_PATH=/path/to/universe-repo npm run dev     # local preview
 | `story/NN-<slug>/README.md` | `/stories/<slug>/` |
 | `story/NN-<slug>/chapter-NN.md` | `/stories/<slug>/chapter-NN/` |
 | `story/NN-<slug>/YYYY/[YYYY-MM-DD/]<scene>.md` | `/stories/<slug>/<scene>/` |
+| `side/<slug>/…` | `/stories/<slug>/…`, same as a story; listed under "Side stories" |
 | a scene story's year | `/stories/<slug>/YYYY/` |
 | `meta/calendar.md` | `/calendar/` and `/calendar/YYYY/` |
+| `meta/documents/<file>` | `/documents/<file>` (images; links to them open in place) |
+| `fonts/<file>` | `/fonts/<file>` |
+
+A `meta/<language>.md` with `type: language` turns on the reading-mode switch for other languages: see [STRUCTURE.md](../STRUCTURE.md#other-languages).
 
 Relative `.md` links in the repo (anchors included) are rewritten to these routes at build time, so the meta's own hyperlinks just work.
 

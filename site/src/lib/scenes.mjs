@@ -6,7 +6,7 @@
 // in other arcs. Arcs (`arc:` frontmatter) are optional; without them the
 // reading order is simply the timeline.
 import { getCollection } from "astro:content";
-import { groupStories } from "./stories.mjs";
+import { allStories } from "./stories.mjs";
 
 const cache = new Map();
 
@@ -49,7 +49,7 @@ async function characterIndex() {
 export async function sceneStories() {
   if (cache.size) return cache;
   const chars = await characterIndex();
-  for (const story of groupStories(await getCollection("stories"))) {
+  for (const story of await allStories()) {
     const parts = story.parts.filter((p) => p.kind === "scene");
     if (parts.length) cache.set(story.slug, build(story, parts, chars));
   }
