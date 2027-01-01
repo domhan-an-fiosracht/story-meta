@@ -287,3 +287,9 @@ html:not([data-fl="english"]) .fl-ref .fl-rom { display: inline !important; }
 .meta-group { margin-bottom: 2rem; }
 .meta-group h2 { font-size: 1.1rem; color: var(--ink-soft); font-weight: 400; font-style: italic; margin: 0 0 0.2rem; }
 .meta-notes { margin-top: 3rem; padding-top: 1rem; border-top: 3px double var(--rule); font-size: 0.95rem; }
+
+/* The home page's story list: title and length on one line, the blurb beneath */
+.toc.stories li { display: block; }
+.toc.stories .story-line { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.toc.stories .blurb { font-size: 0.95rem; color: var(--ink-soft); }
+.toc.stories .blurb > :last-child { margin-bottom: 0; }

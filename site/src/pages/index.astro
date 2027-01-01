@@ -1,8 +1,16 @@
 ---
+import { render } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import { allStories } from "../lib/stories.mjs";
 
-const stories = await allStories();
+// The home page is the list of stories: title, length, and whatever tagline or
+// description the story's README carries under its heading.
+const stories = await Promise.all(
+  (await allStories()).map(async (s) => ({
+    ...s,
+    Content: s.readme ? (await render(s.readme)).Content : null,
+  }))
+);
 // The reading order first; side stories after it, under their own heading.
 const groups = [
   ["Read", stories.filter((s) => !s.side)],
@@ -13,11 +21,14 @@ const groups = [
   {groups.map(([heading, list]) => list.length > 0 && (
     <>
       <h1 class:list={["index-title", { "side-title": heading !== "Read" }]}>{heading}</h1>
-      <ul class="toc">
+      <ul class="toc stories">
         {list.map((s) => (
           <li>
-            <a href={`/stories/${s.slug}/`}>{s.readme?.data?.name ?? s.slug}</a>
-            <span class="hint">{s.parts.length} {s.parts[0]?.kind === "scene" ? "scenes" : "chapters"}</span>
+            <div class="story-line">
+              <a href={`/stories/${s.slug}/`}>{s.readme?.data?.name ?? s.slug}</a>
+              <span class="hint">{s.parts.length} {s.parts[0]?.kind === "scene" ? "scenes" : "chapters"}</span>
+            </div>
+            {s.Content && <div class="prose hide-lead-h1 blurb"><s.Content /></div>}
           </li>
         ))}
       </ul>
