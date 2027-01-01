@@ -8,6 +8,7 @@
     "predev": "node scripts/link-story.mjs",
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/check.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

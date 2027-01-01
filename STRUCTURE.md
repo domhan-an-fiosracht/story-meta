@@ -206,6 +206,13 @@ A `timeline.md` row counts as dated when its first cell is an exact day like `We
 - Quote the manuscript sparingly — short fragments as voice anchors, not paragraphs.
 - Spoiler policy: meta is written for the author; it spoils everything it knows. The generator decides what's public.
 
+## Checks
+
+The site build checks the universe after it builds, so there is nothing to install or run in a story repo.
+
+- **Errors stop the build**, and with it the deploy: a link on a built page that leads nowhere, a markdown link to a file that doesn't exist, frontmatter that doesn't parse, and a character or place file without `name` and `type`.
+- **Warnings only show in the build log:** a `characters:` entry with no matching file, a character file not named for the full name, link text that is a file name, a `meta/README.md`, and manuscript status in a story's `README.md`.
+
 ## Maintenance loop
 
 When a chapter or scene lands:
