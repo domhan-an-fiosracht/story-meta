@@ -6,7 +6,7 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
 
 ```
 <universe-repo>/
-  README.md                  # universe name + index of its stories
+  README.md                  # universe name; optionally a tagline. The site lists the stories itself
   story/
     NN-<story-slug>/         # one folder per story; NN = reading order
       README.md              # story name; optionally a tagline or description

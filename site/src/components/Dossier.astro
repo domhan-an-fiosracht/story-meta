@@ -9,7 +9,7 @@ const title = bodyH1 ?? d.name ?? entry.id;
 ---
 <div class="ledger">
   <h1>{title}</h1>
-  {d.aka?.length > 0 && <p class="aka">also filed as {d.aka.join(", ")}</p>}
+  {d.aka?.length > 0 && <p class="aka">also known as {d.aka.join(", ")}</p>}
   {(d.type || d.group) && (
     <p class="filing">
       {d.type}
