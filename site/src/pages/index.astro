@@ -13,14 +13,14 @@ const stories = await Promise.all(
 );
 // The reading order first; side stories after it, under their own heading.
 const groups = [
-  ["Read", stories.filter((s) => !s.side)],
+  ["Stories", stories.filter((s) => !s.side)],
   ["Side stories", stories.filter((s) => s.side)],
 ];
 ---
 <Layout>
   {groups.map(([heading, list]) => list.length > 0 && (
     <>
-      <h1 class:list={["index-title", { "side-title": heading !== "Read" }]}>{heading}</h1>
+      <h1 class="index-title">{heading}</h1>
       <ul class="toc stories">
         {list.map((s) => (
           <li>
