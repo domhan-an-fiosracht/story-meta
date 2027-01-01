@@ -14,9 +14,19 @@ export default function remarkMdLinks() {
     const repoPath = abs.slice(idx + marker.length);
 
     // Links, and images of in-world documents (meta/documents/).
-    visit(tree, ["link", "image"], (node) => {
+    visit(tree, ["link", "image"], (node, index, parent) => {
       const rewritten = resolveMdLink(repoPath, node.url);
-      if (rewritten) node.url = rewritten;
+      if (rewritten) {
+        node.url = rewritten;
+        return;
+      }
+      // A link to a repo file the site has no page for (a story's own meta/)
+      // would only 404: keep its words, drop the link.
+      const isRepoFile = node.type === "link" && !/^([a-z]+:|\/|#)/i.test(node.url) && /\.md(#.*)?$/i.test(node.url);
+      if (isRepoFile && parent) {
+        parent.children.splice(index, 1, ...node.children);
+        return index;
+      }
     });
   };
 }
