@@ -1,7 +1,5 @@
 # Characters
 
-Every named character. Bold names have their own page.
-
 ## <Group Name> ([group](<group-slug>.md))
 
 | Who | What | First |

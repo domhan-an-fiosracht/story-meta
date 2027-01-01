@@ -1,13 +1,11 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { mappedPlaces } from "../../lib/map.mjs";
 
 // The index is built from the files themselves, by their own titles, so it never
-// drifts from what exists. meta/README.md supplies the line of introduction shown below it.
+// drifts from what exists.
 const entries = await getCollection("lore");
-const readme = entries.find((e) => e.id === "readme");
-const Content = readme ? (await render(readme)).Content : null;
 
 const title = (e) => (e.body ?? "").match(/^#\s+(.+)\s*$/m)?.[1] ?? e.data?.name ?? e.id;
 const href = (e) => (e.id === "calendar" ? "/calendar/" : `/${e.id}/`);
@@ -44,5 +42,4 @@ const groups = [
       </ul>
     </section>
   ))}
-  {Content && <div class="prose hide-lead-h1 meta-notes"><Content /></div>}
 </Layout>

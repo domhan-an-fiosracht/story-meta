@@ -4,4 +4,4 @@
 
 1. [<Story Title>](story/01-<story-slug>/)
 
-World reference lives in [meta/](meta/README.md).
+World reference lives in [meta/](meta/).

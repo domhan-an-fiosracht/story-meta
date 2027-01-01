@@ -18,7 +18,7 @@ STORY_PATH=/path/to/universe-repo npm run dev     # local preview
 | Repo path | Route |
 |---|---|
 | `README.md` | `/` |
-| `meta/README.md` | `/meta/`: an index built from the meta files, with the README's line of introduction beneath |
+| (generated) | `/meta/`: an index built from the meta files, by their titles |
 | `meta/<topic>.md` | `/<topic>/`, listed on `/meta/` by its title (`calendar` also gets a nav link) |
 | `meta/characters/<slug>.md` | `/characters/<slug>/` (README → `/characters/`, rendered as the roster: see [STRUCTURE.md](../STRUCTURE.md#character-roster)) |
 | `meta/places/<slug>.md` | `/places/<slug>/` (README → `/places/`) |

@@ -19,7 +19,6 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
   side/
     <story-slug>/            # optional; a side story: same files, no number (see Routing rules)
   meta/
-    README.md                # a line on what the folder is; the site builds the index itself
     universe.md              # setting, factions, systems, glossary
     timeline.md              # optional event spine: a line or two per chapter
     calendar.md              # optional; school-year overlay for the site calendar
@@ -53,7 +52,9 @@ The layout every universe repo follows: its stories and its `meta/` folders. The
 - **A chapter's recap lives with its story**, in `story/NN-<story-slug>/meta/recap.md`: a `## Where it stands` section first (what's written, the last beat, what's next), then one `## Ch N` section per chapter, as beat-by-beat as whoever drafts next needs. Where the manuscript stands goes here and never in the story's `README.md`, which the site shows to readers. The site doesn't show it. `timeline.md` stays a spine: a line or two per chapter, so it can be read in one sitting.
 - **`timeline.md` is optional.** Add it when chronology isn't already carried by the story files (scene filenames, date lines), or when stories need to agree on when something happened.
 - **Drafts are not canon.** Prior drafts, sketches, planning notes, and outtakes go in `drafts/`, organized however is useful. Nothing there is parsed, cited, or checked for consistency.
-- `README.md` files are indexes, not content. The exception is `meta/README.md`, which is a line on what the folder is and a link back here: the site builds the meta index from the files themselves, by their titles, so nothing is listed by hand, and the conventions live in this file only.
+- `README.md` files are indexes, not content, and `meta/` has none: the site builds the meta index from the files themselves, by their titles.
+- **No preamble.** A page doesn't open by explaining what kind of page it is, how the folder is organized, or what it was built from. These rules live here, once.
+- **Link text is the page's title, never its file name or path:** `[Universe](universe.md)`, `[Characters](characters/README.md)`, not `[universe.md](universe.md)`.
 - Workflow docs (how a story gets written) may live at a repo's root, but never redefine this layout. Site configuration belongs to the generator, not the repo.
 
 ## Story files
