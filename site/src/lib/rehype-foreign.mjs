@@ -10,8 +10,7 @@
 // which half sits in the line and which appears on hover. The gloss holds the
 // meaning (.fl-en) and, for a language drawn in its own script, the
 // romanization as typed (.fl-rom).
-import { languages } from "./languages.mjs";
-import { fold } from "./languages.mjs";
+import { languages, firstStory, fold } from "./languages.mjs";
 
 const SKIP = new Set(["code", "pre", "script", "style", "rt"]);
 const text = (value) => ({ type: "text", value });
@@ -54,7 +53,15 @@ function lines(parent, byLang) {
   }
 }
 
-function terms(parent, langs, ref) {
+// Is the meaning known yet, at this point in this story? Only a chapter of the
+// story the lexicon names can come too early; everywhere else it is shown.
+function knows(entry, here) {
+  const k = entry?.known;
+  if (!k || !here || here.ch == null) return true;
+  return (k.story ?? firstStory()) !== here.story || here.ch >= k.ch;
+}
+
+function terms(parent, langs, ref, here) {
   const out = [];
   for (const node of parent.children) {
     if (node.type !== "text") { out.push(node); continue; }
@@ -69,9 +76,10 @@ function terms(parent, langs, ref) {
     for (const h of hits) {
       if (h.at < pos) continue;
       if (h.at > pos) out.push(text(node.value.slice(pos, h.at)));
+      const entry = h.l.terms.get(fold(h.word));
       out.push(mark({
         lang: h.l.lang, kind: "term", script: !!h.l.font, children: [text(h.word)],
-        rom: h.word, en: h.l.terms.get(fold(h.word)) || null, ref,
+        rom: h.word, en: (knows(entry, here) && entry?.meaning) || null, ref,
       }));
       pos = h.at + h.word.length;
     }
@@ -81,14 +89,14 @@ function terms(parent, langs, ref) {
   parent.children = out;
 }
 
-function walk(node, langs, byLang, ref) {
+function walk(node, langs, byLang, ref, here) {
   if (!node.children) return;
   lines(node, byLang);
-  terms(node, langs, ref);
+  terms(node, langs, ref, here);
   for (const child of node.children) {
     if (child.type !== "element" || SKIP.has(child.tagName)) continue;
     if (child.properties?.className?.includes("fl")) continue;
-    walk(child, langs, byLang, ref);
+    walk(child, langs, byLang, ref, here);
   }
 }
 
@@ -102,6 +110,8 @@ export default function rehypeForeign() {
     // Stories, and a language's own page (so its lexicon shows the script).
     const own = langs.some((l) => repoPath === `meta/${l.id}.md`);
     if (!own && !/^(story|side)\//.test(repoPath)) return;
-    walk(tree, langs, new Map(langs.map((l) => [l.lang, l])), own);
+    const m = repoPath.match(/^(?:story|side)\/(?:\d+-)?([^/]+)\/(?:chapter-(\d+)\.md$)?/);
+    const here = own || !m ? null : { story: m[1].toLowerCase(), ch: m[2] ? +m[2] : null };
+    walk(tree, langs, new Map(langs.map((l) => [l.lang, l])), own, here);
   };
 }
